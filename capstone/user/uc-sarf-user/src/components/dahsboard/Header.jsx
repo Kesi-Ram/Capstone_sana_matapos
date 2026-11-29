@@ -13,12 +13,10 @@ export default function Header({ route }) {
         {route === 'sarf' ? (
           <>
             <a href="#/">← Dashboard</a>
-            <a className="active" href="#/sarf">On-Campus SARF</a>
           </>
         ) : (
           <>
             <a className="active" href="#/">Dashboard</a>
-            <a href="#/sarf">Create SARF</a>
           </>
         )}
       </nav>

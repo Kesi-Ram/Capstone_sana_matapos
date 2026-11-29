@@ -55,7 +55,7 @@ function formatRequestId(id) {
           <h1>Student Activity Request Form</h1>
           <p>On-campus activity request portal prototype</p>
         </div>
-        <a className="btn" href="#/sarf">Fill Up SARF</a>
+        <a className="btn" href="#/sarf">Reserve</a>
       </div>
 
       <section className="form-section">
