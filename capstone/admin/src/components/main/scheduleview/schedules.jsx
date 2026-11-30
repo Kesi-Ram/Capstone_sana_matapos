@@ -1,5 +1,4 @@
 
-import { useState } from 'react'
 
 import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/react/daygrid'
@@ -10,10 +9,66 @@ import '@fullcalendar/react/skeleton.css'
 import '@fullcalendar/react/themes/classic/theme.css'
 import '@fullcalendar/react/themes/classic/palette.css'
 
+import { useEffect, useRef, useState } from "react";
+
 import './schedules.css'
 
 export default function Schedules() {
   const [selectedEvent, setSelectedEvent] = useState(null)
+
+const [facilities, setFacilities] = useState([]);
+const [selectedFacilityId, setSelectedFacilityId] = useState("all");
+
+const calendarRef = useRef(null);
+
+useEffect(() => {
+  async function loadFacilities() {
+    try {
+      const response = await fetch("/api/facilities.php", {
+        credentials: "include"
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to load facilities");
+      }
+
+      const data = await response.json();
+
+      if (Array.isArray(data)) {
+        setFacilities(data);
+      } else if (Array.isArray(data.facilities)) {
+        setFacilities(data.facilities);
+      }
+    } catch (error) {
+      console.error("Facilities error:", error);
+    }
+  }
+
+  loadFacilities();
+}, []);
+
+
+function filterCalendarEvent(event) {
+  if (selectedFacilityId === "all") {
+    return event;
+  }
+
+  const eventFacilityId =
+    event.extendedProps?.facility_id ?? event.facility_id;
+
+  if (String(eventFacilityId) === selectedFacilityId) {
+    return event;
+  }
+
+  return false;
+}
+
+useEffect(() => {
+  if (calendarRef.current) {
+    calendarRef.current.getApi().refetchEvents();
+  }
+}, [selectedFacilityId]);
+
 
   // Format the date and time into something readable.
   function formatDateTime(date) {
@@ -57,6 +112,27 @@ export default function Schedules() {
         <h1>Facility Schedules</h1>
         <p>View and manage campus facility reservations.</p>
       </div>
+      <div className="calendar-filter">
+  <label htmlFor="facilityFilter">
+    Filter by Facility
+  </label>
+
+  <select
+    id="facilityFilter"
+    value={selectedFacilityId}
+    onChange={(event) => {
+      setSelectedFacilityId(event.target.value);
+    }}
+  >
+    <option value="all">All Facilities</option>
+
+    {facilities.map((facility) => (
+      <option key={facility.id} value={facility.id}>
+        {facility.name}
+      </option>
+    ))}
+  </select>
+</div>
 
       <div className="calendar-container">
 
@@ -65,11 +141,13 @@ export default function Schedules() {
             dayGridPlugin,
             timeGridPlugin,
             classicThemePlugin
+            
           ]}
 
           initialView="dayGridMonth"
           eventDisplay="block"
-          
+          ref={calendarRef}
+          eventDataTransform={filterCalendarEvent}
 
           headerToolbar={{
             left: 'prev,next today',
@@ -92,6 +170,9 @@ export default function Schedules() {
 
           eventClick={handleEventClick}
         />
+
+
+
 
       </div>
 

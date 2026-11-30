@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import "./requestDetails.css";
+import AdminSarfDocuments from "./adminSarfDocuments";
 
 function RequestDetails({
   request,
@@ -12,6 +13,8 @@ function RequestDetails({
   const [showRejectModal, setShowRejectModal] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
   const [actionError, setActionError] = useState("");
+  const [showApproveModal, setShowApproveModal] = useState(false);
+  const [approving, setApproving] = useState(false);
 
   // Store the SARF Control Number entered by FMO
   const [controlNumber, setControlNumber] = useState(
@@ -54,17 +57,17 @@ function RequestDetails({
   }
 
   // Approve the SARF request
-  async function handleApprove() {
+
+  // Check the control number, then open the approval modal
+  function handleApprove() {
     setActionError("");
 
-    if (!onApprove || saving) {
+    if (!onApprove || saving || approving) {
       return;
     }
 
-    // Get the entered number and remove extra spaces
     const enteredNumber = controlNumber.trim();
 
-    // Require a control number before approving
     if (enteredNumber === "") {
       setActionError(
         "Please enter the SARF Control Number before approving."
@@ -79,24 +82,36 @@ function RequestDetails({
       return;
     }
 
-    const confirmed = window.confirm(
-      "Have you verified the signed SARF and the official SARF Control Number?"
-    );
+    // Open our custom modal instead of window.confirm()
+    setShowApproveModal(true);
+  }
 
-    if (!confirmed) {
+  // Actually approve only when the admin confirms
+  async function confirmApproval() {
+    if (!onApprove || saving || approving) {
       return;
     }
 
-    try {
-      // Send BOTH the request ID and entered control number
-      console.log("Sending SARF Control Number:", enteredNumber);
+    setApproving(true);
+    setActionError("");
 
+    try {
+      const enteredNumber = controlNumber.trim();
+
+      // Keep your existing approval function
       await onApprove(request.id, enteredNumber);
 
+      // Close the modal after successful approval
+      setShowApproveModal(false);
     } catch (error) {
-      setActionError(error.message);
+      setActionError(
+        error.message || "Failed to approve the reservation."
+      );
+    } finally {
+      setApproving(false);
     }
   }
+
 
   // Reject the request without requiring a control number
   async function handleReject(event) {
@@ -317,6 +332,91 @@ function RequestDetails({
       )}
 
       {/* REJECTION MODAL */}
+
+      {/* APPROVAL CONFIRMATION MODAL */}
+      {showApproveModal && (
+        <div className="approve-modal-overlay">
+          <div
+            className="approve-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="approve-modal-title"
+          >
+            <div className="approve-modal-icon">
+              ✓
+            </div>
+
+            <h2 id="approve-modal-title">
+              Approve Reservation?
+            </h2>
+
+            <p>
+              Are you sure you want to approve this
+              reservation?
+            </p>
+
+            <div className="approve-modal-details">
+              <div>
+                <strong>Request ID</strong>
+                <span>{formatRequestId(request.id)}</span>
+              </div>
+
+              <div>
+                <strong>Activity</strong>
+                <span>{show(request.name_of_program)}</span>
+              </div>
+
+              <div>
+                <strong>Facility</strong>
+                <span>{show(request.facility)}</span>
+              </div>
+
+              <div>
+                <strong>SARF Control No.</strong>
+                <span>{controlNumber.trim()}</span>
+              </div>
+            </div>
+
+            <div className="approve-modal-notice">
+              Please confirm that the signed SARF,
+              required signatures, and supporting
+              documents have been reviewed.
+            </div>
+
+            {actionError && (
+              <p className="approve-modal-error" role="alert">
+                {actionError}
+              </p>
+            )}
+
+            <div className="approve-modal-actions">
+              <button
+                type="button"
+                className="approve-cancel-btn"
+                disabled={saving || approving}
+                onClick={() => {
+                  setShowApproveModal(false);
+                  setActionError("");
+                }}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="approve-confirm-btn"
+                onClick={confirmApproval}
+                disabled={saving || approving}
+              >
+                {saving || approving
+                  ? "Approving..."
+                  : "Confirm Approval"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showRejectModal && (
         <div className="reject-overlay">
           <div
@@ -378,6 +478,7 @@ function RequestDetails({
           </div>
         </div>
       )}
+      <AdminSarfDocuments requestId={request.id} />
 
     </div>
   );

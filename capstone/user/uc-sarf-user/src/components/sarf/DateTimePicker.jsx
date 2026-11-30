@@ -154,10 +154,19 @@ const slots = picked
             <div className="dtp-grid">
               {cells.map((day, i) => {
                 if (day === null) return <span key={`b${i}`} className="dtp-day blank" />
-                const key = toDateKey(new Date(y, m, day))
-                const isSunday = (lead + day - 1) % 7 === 0
-                const status = dayStatus(bookings, key)
-                const off = isSunday || key < earliestKey || (minKey && key < minKey)
+
+              const key = toDateKey(new Date(y, m, day))
+              const isSunday = (lead + day - 1) % 7 === 0
+              const status = dayStatus(bookings, key)
+
+// Disable Sundays, dates before the minimum,
+// and dates where all time slots are booked.
+              const off =
+                isSunday ||
+                key < earliestKey ||
+                (minKey && key < minKey) ||
+                status === 'full'
+
                 return (
                   <button
                     key={key}
@@ -166,7 +175,7 @@ const slots = picked
                     onClick={() => setPicked(key)}
                     aria-pressed={picked === key}
                     aria-label={`${longDate(key)}${status === 'partial' ? ', some slots taken' : ''}`}
-                    className={`dtp-day${isSunday ? ' sunday' : ''}${picked === key ? ' selected' : ''}`}
+                    className={`dtp-day${isSunday ? ' sunday' : ''}${picked === key ? ' selected' : ''}${status === 'full' ? ' full' : ''}`}
                   >
                     {day}
                     {status !== 'free' && <i className="dtp-dot" />}

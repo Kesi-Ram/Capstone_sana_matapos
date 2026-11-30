@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
   BMO, LMO, ITSS, ADMIN, CHARGES, INSURANCE_COLUMNS, INSURANCE_ROWS,
-} from '../../data/sarfOptions'
+} from '../../data/sarfOptions';
+import PrintableSARF from "./printableSARF";
+import SignedSarfUpload from "./SignedSarfUploads";
+
+
 
 const API_URL = "/api";
 
@@ -127,6 +131,28 @@ const [cancelling, setCancelling] = useState(false);
 const [cancelError, setCancelError] = useState("");
 
 useEffect(() => {
+  if (!request) {
+    return;
+  }
+
+  if (!window.location.hash.includes("?print")) {
+    return;
+  }
+
+  const timer = setTimeout(() => {
+    window.print();
+
+    window.history.replaceState(
+      null,
+      "",
+      `#/request/${request.id}`
+    );
+  }, 300);
+
+  return () => clearTimeout(timer);
+}, [request]);
+
+useEffect(() => {
   async function fetchRequest() {
     try {
       const response = await fetch(`${API_URL}/my-requests.php`, {
@@ -234,16 +260,24 @@ async function cancelRequest() {
         <div>
           <div className="eyebrow">SARF PREVIEW</div>
           <h1>Request ID: {formatRequestId(request.id)}</h1>
-          <p>
-            <span className="status-pill">{request.status}</span>
-          </p>
         </div>
+
         
 <div className="table-actions">
 
   <a className="btn secondary" href="#/">
     ← My Requests
   </a>
+  {(request.status === "pending" ||
+  request.status === "approved") && (
+<button
+  type="button"
+  className="btn"
+  onClick={() => window.print()}
+>
+  Save / Print PDF
+</button>
+)}
 
   {request.status === "pending" && (
     <button
@@ -279,6 +313,57 @@ async function cancelRequest() {
   </div>
 </div>
 
+{/* Show the rejection reason to the requester */}
+{request.status === "rejected" && (
+  <div className="request-rejection-notice">
+    <h3>Reservation Rejected</h3>
+
+    <p>
+      Your reservation request was reviewed
+      and rejected by the Facility Management Office.
+    </p>
+
+    <strong>Reason for Rejection:</strong>
+
+    <p>
+      {request.reject_reason ||
+        "No rejection reason was provided."}
+    </p>
+  </div>
+)}
+
+
+{/* Show the approved to the requester */}
+{request.status === "approved" && (
+  <div className="request-approved-notice">
+    <h3>Reservation Approved</h3>
+
+    <p>
+      Your reservation request was reviewed
+      and approved by the Facility Management Office.
+    </p>
+  </div>
+)}
+
+
+{/* Show the pending to the requester */}
+{request.status === "pending" && (
+  <div className="request-pending-notice">
+    <h3>Reservation pending</h3>
+
+    <p>
+      Wait for your request review
+    </p>
+  </div>
+)}
+
+{/* Show the pending to the requester */}
+{request.status === "cancelled" && (
+  <div className="request-cancelled-notice">
+    <h3>Reservation cancelled</h3>
+  </div>
+
+)}
         {/* ================= PAGE 1 ================= */}
         <div className="box sheet-head">
           <strong>VICE PRESIDENT FOR ACADEMICS AND RESEARCH</strong>
@@ -445,8 +530,10 @@ async function cancelRequest() {
 
   </>
 )}
+<PrintableSARF request={request} />
 
       </div>
+      <SignedSarfUpload request={request}/>
     </>
   )
 }

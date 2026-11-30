@@ -85,7 +85,7 @@ export default function Forecast() {
 
   const forecastMonth = new Date(
     firstForecast.year,
-    firstForecast.month - 1,
+    firstForecast.month,
     1
   ).toLocaleDateString("en-PH", {
     month: "long",

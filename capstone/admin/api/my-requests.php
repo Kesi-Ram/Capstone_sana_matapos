@@ -35,6 +35,7 @@ $stmt = $pdo->prepare("
     SELECT
         s.id AS id,
         s.control_number,
+        s.reject_reason AS reject_reason,
         r.name_of_program AS title,
         f.name AS venue,
         r.start_datetime AS date,
@@ -49,6 +50,7 @@ $stmt = $pdo->prepare("
 ");
 
 $stmt->execute([$_SESSION["requester_id"]]);
+
 
 echo json_encode([
     "requests" => $stmt->fetchAll()
