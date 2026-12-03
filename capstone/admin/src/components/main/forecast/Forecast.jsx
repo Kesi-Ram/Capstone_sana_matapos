@@ -18,7 +18,7 @@ export default function Forecast() {
 
       try {
 
-        const response = await fetch("/api/forecast.php", {
+        const response = await fetch("/api/admin/analytics/forecast.php", {
           credentials: "include"
         });
 

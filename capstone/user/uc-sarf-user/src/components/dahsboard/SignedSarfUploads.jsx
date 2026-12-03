@@ -17,7 +17,7 @@ export default function SignedSarfUpload({ request }) {
 
       try {
         const response = await fetch(
-          `/api/upload_signed_sarf.php?requestId=${request.id}`,
+          `/api/requester/documents/upload_signed_sarf.php?requestId=${request.id}`,
           { credentials: "include" }
         );
 
@@ -103,7 +103,7 @@ function handleFileSelection(event) {
     setMessage("");
 
     try {
-      const response = await fetch("/api/upload_signed_sarf.php", {
+      const response = await fetch("/api/requester/documents/upload_signed_sarf.php", {
         method: "POST",
         credentials: "include",
         body: formData

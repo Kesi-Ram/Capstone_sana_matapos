@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-require_once __DIR__ . "/db.php";
+require_once dirname(__DIR__, 3) . "/config/db.php";
 
 // The browser may send this preliminary request before the actual POST.
 if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {

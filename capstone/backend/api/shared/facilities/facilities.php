@@ -16,8 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// This assumes db.php is one folder above api/.
-require_once __DIR__ . "/db.php";
+
+require_once dirname(__DIR__, 3) . "/config/db.php";
 
 try {
     // Get the active facilities and the details the user-side list displays.

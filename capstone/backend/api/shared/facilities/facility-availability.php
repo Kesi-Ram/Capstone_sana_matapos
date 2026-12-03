@@ -3,7 +3,7 @@
 
 header("Content-Type: application/json; charset=utf-8");
 
-require_once __DIR__ . "/db.php";
+require_once dirname(__DIR__, 3) . "/config/db.php";
 
 // Get the selected facility ID.
 $facilityId = (int)($_GET["facility_id"] ?? 0);

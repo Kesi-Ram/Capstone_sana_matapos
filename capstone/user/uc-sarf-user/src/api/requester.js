@@ -1,7 +1,7 @@
 const API_URL = '/api'
 
 export async function getRequester() {
-  const response = await fetch(`${API_URL}/me-requester.php`, {
+  const response = await fetch(`${API_URL}/requester/auth/me-requester.php`, {
     credentials: 'include',
   })
 

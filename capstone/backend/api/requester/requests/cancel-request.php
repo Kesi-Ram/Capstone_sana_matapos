@@ -23,7 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
     exit;
 }
 
-require_once __DIR__ . "/db.php";
+require_once dirname(__DIR__, 3) . "/config/db.php";
 session_start();
 
 // Cancellation must use POST.

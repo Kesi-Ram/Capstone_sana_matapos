@@ -22,7 +22,7 @@ export default function AdminSarfDocuments({ requestId }) {
 
       try {
         const response = await fetch(
-          `/api/admin-sarf-documents.php?requestId=${requestId}`,
+          `/api/admin/documents/admin-sarf-documents.php?requestId=${requestId}`,
           { credentials: "include" }
         );
 
@@ -79,7 +79,7 @@ export default function AdminSarfDocuments({ requestId }) {
           </div>
 
           <a
-            href={`/api/admin-sarf-documents.php?fileId=${document.id}`}
+            href={`/api/admin/documents/admin-sarf-documents.php?fileId=${document.id}`}
             target="_blank"
             rel="noopener noreferrer"
             className="view-document-btn"

@@ -68,7 +68,7 @@ export default function SarfForm() {
     async function loadFacilities() {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/facilities.php`,
+          `${API_BASE_URL}/shared/facilities/facilities.php`,
           { credentials: "include" }
         );
 
@@ -107,7 +107,7 @@ export default function SarfForm() {
 
       try {
         const response = await fetch(
-          `${API_BASE_URL}/availability.php?facility_id=${encodeURIComponent(values.facilityId)}`,
+          `${API_BASE_URL}/shared/facilities/availability.php?facility_id=${encodeURIComponent(values.facilityId)}`,
           { credentials: "include" }
         );
 

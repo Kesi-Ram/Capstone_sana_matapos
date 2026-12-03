@@ -10,7 +10,7 @@ function Dashboard({ user }) {
   const [saving, setSaving] = useState(false);
 
   async function loadDashboard() {
-    const response = await fetch("/api/dashboard.php", {
+    const response = await fetch("/api/admin/dashboard/dashboard.php", {
       credentials: "include",
     });
 
@@ -41,7 +41,7 @@ function Dashboard({ user }) {
     try {
       setError("");
 
-      const response = await fetch("/api/requests.php", {
+      const response = await fetch("/api/admin/requests/requests.php", {
         credentials: "include",
       });
 
@@ -70,7 +70,7 @@ function Dashboard({ user }) {
     setError("");
 
     try {
-      const response = await fetch("/api/update_request_status.php", {
+      const response = await fetch("/api/admin/requests/update_request_status.php",{
         method: "POST",
         headers: {
           "Content-Type": "application/json",

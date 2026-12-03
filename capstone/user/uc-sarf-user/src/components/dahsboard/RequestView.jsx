@@ -155,7 +155,7 @@ useEffect(() => {
 useEffect(() => {
   async function fetchRequest() {
     try {
-      const response = await fetch(`${API_URL}/my-requests.php`, {
+      const response = await fetch(`${API_URL}/requester/requests/my-requests.php`, {
         credentials: "include",
       });
 
@@ -223,7 +223,7 @@ async function cancelRequest() {
   setCancelError("");
 
   try {
-    const response = await fetch(`${API_URL}/cancel-request.php`, {
+    const response = await fetch(`${API_URL}/requester/requests/cancel-request.php`, {
       method: "POST",
       credentials: "include",
       headers: {

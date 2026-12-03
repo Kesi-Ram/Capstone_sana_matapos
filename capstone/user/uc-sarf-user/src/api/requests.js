@@ -2,7 +2,7 @@
 const API_URL = '/api'
 
 export async function submitSarf(values) {
-  const response = await fetch(`${API_URL}/submit-request.php`, {
+  const response = await fetch(`${API_URL}/requester/requests/submit-request.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',

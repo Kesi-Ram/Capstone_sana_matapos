@@ -12,7 +12,7 @@ export default function Dashboard({ onLogout }) {
   useEffect(() => {
     async function fetchMyRequests() {
       try {
-        const response = await fetch(`${API_URL}/my-requests.php`, {
+        const response = await fetch(`${API_URL}requester/requests/my-requests.php`, {
           credentials: 'include',
         })
         const result = await response.json()

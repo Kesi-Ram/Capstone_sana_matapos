@@ -7,7 +7,7 @@ export async function getFacilityBookings(facilityId) {
   }
 
   const response = await fetch(
-    `${API_URL}/facility-availability.php?facility_id=${encodeURIComponent(facilityId)}`,
+    `${API_URL}/shared/facilities/facility-availability.php?facility_id=${encodeURIComponent(facilityId)}`,
     {
       credentials: 'include'
     }

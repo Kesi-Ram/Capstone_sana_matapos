@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 session_start();
-require_once __DIR__ . "/db.php";
+require_once dirname(__DIR__, 3) . "/config/db.php";
 
 if (!isset($_SESSION["requester_id"])) {
     http_response_code(401);

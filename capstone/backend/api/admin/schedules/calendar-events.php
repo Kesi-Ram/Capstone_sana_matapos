@@ -5,7 +5,7 @@ session_start();
 
 header("Content-Type: application/json; charset=utf-8");
 
-require_once __DIR__ . "/db.php";
+require_once dirname(__DIR__, 3) . "/config/db.php";
 
 // Retrieve scheduled reservations and their facility names.
 $sql = "

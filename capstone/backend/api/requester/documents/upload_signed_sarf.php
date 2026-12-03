@@ -3,7 +3,7 @@
 
 header("Content-Type: application/json; charset=utf-8");
 
-require_once __DIR__ . "/db.php";
+require_once dirname(__DIR__, 3) . "/config/db.php";
 session_start();
 
 if (!isset($_SESSION["requester_id"])) {

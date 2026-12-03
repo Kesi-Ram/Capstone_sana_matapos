@@ -24,7 +24,7 @@ const calendarRef = useRef(null);
 useEffect(() => {
   async function loadFacilities() {
     try {
-      const response = await fetch("/api/facilities.php", {
+      const response = await fetch("/api/shared/facilities/facilities.php", {
         credentials: "include"
       });
 
@@ -166,7 +166,7 @@ useEffect(() => {
           dayMaxEvents={true}
           nowIndicator={true}
 
-          events="/api/calendar-events.php"
+          events="/api/admin/schedules/calendar-events.php"
 
           eventClick={handleEventClick}
         />

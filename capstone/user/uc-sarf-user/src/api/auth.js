@@ -1,7 +1,7 @@
 const API_URL = '/api'
 
 export async function loginRequester(email, password) {
-  const response = await fetch(`${API_URL}/login-requester.php`, {
+  const response = await fetch(`${API_URL}/requester/auth/login-requester.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -18,7 +18,7 @@ export async function loginRequester(email, password) {
 }
 
 export async function getCurrentRequester() {
-  const response = await fetch(`${API_URL}/me-requester.php`, {
+  const response = await fetch(`${API_URL}/requester/auth/register-requester.php`, {
     credentials: 'include',
   })
 
@@ -49,7 +49,7 @@ export async function logoutRequester() {
   let response;
 
   try {
-    response = await fetch(`${API_URL}/logout-requester.php`, {
+    response = await fetch(`${API_URL}/requester/auth/logout-requester.php`, {
       method: "POST"
     });
   } catch (error) {

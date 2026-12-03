@@ -5,7 +5,7 @@ export async function signIn({ email, password }) {
 
   // Send the login credentials to PHP
   try {
-    response = await fetch("/api/login.php", {
+    response = await fetch("/api/admin/auth/login.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -47,7 +47,7 @@ export async function signIn({ email, password }) {
 export async function getCurrentUser() {
 
   try {
-    const response = await fetch("/api/me.php");
+    const response = await fetch("/api/admin/auth/me.php");
 
     if (!response.ok) {
       return null;
@@ -73,7 +73,7 @@ export async function signOut() {
   let response;
 
   try {
-    response = await fetch("/api/logout.php", {
+    response = await fetch("/api/admin/auth/logout.php", {
       method: "POST"
     });
   } catch (error) {
