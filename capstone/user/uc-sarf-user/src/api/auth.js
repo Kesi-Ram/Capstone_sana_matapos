@@ -17,17 +17,24 @@ export async function loginRequester(email, password) {
   return result
 }
 
+
 export async function getCurrentRequester() {
-  const response = await fetch(`${API_URL}/requester/auth/register-requester.php`, {
-    credentials: 'include',
-  })
+  const response = await fetch(
+    `${API_URL}/requester/auth/me-requester.php`,
+    {
+      credentials: "include",
+    }
+  );
 
-  if (!response.ok) return null
+  if (!response.ok) {
+    return null;
+  }
 
-  return await response.json()
+  return await response.json();
 }
+
 export async function registerRequester(name, email, password) {
-  const response = await fetch(`${API_URL}/register-requester.php`, {
+  const response = await fetch(`${API_URL}/requester/auth/register-requester.php`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
