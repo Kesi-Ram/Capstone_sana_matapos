@@ -16,7 +16,7 @@ function Requests() {
   useEffect(() => {
     async function fetchRequests() {
       try {
-        const response = await fetch("/api/requests.php");
+        const response = await fetch("/api/admin/requests/requests.php");
 
         if (!response.ok) {
           throw new Error("Failed to load requests.");
